@@ -194,7 +194,7 @@ Either way, a source is a row you configure and switch on.
 | **Color** | Marks this source on every release it returns, so you can tell where a result came from before reading the name. Delivery protocols (Torrent, Usenet, Direct) keep their own distinct badges. |
 | **Search this source for** | Turn off a medium the source does not carry. An audiobook-only indexer behind a general proxy still claims to carry everything, and asking it for ebooks costs a request per search. |
 | **Search by ISBN** | On by default. Turn it off where a catalogue answers an exact ISBN with the wrong book; the source then gets the title and author instead. |
-| **Categories** | For Torznab and Newznab, the indexer's own category numbers to search per medium (defaults: 7020 for ebooks, 3030 for audiobooks, 7030 for comics). |
+| **Categories** | For Torznab and Newznab, the indexer's own category numbers to search per medium (defaults: 7020 and 7030 for ebooks and comics, 3030 for audiobooks). Sources synchronized from Prowlarr also search 7030 when the indexer lists it. |
 | **Seed ratio / Seed time** | For torrent sources, set target seed ratio or total seeding minutes, or allow tracker-advertised goals to fill blank values. Usenet sources do not seed. |
 | **Allow private addresses** | Off by default. Needed only when the source runs on your own network, such as a local Jackett, Prowlarr or NZBHydra instance. |
 | **Advanced network** | Per-source DNS servers and an HTTP proxy, for when the default path to a site does not work. |

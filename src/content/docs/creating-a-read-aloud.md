@@ -82,7 +82,7 @@ A **Read-aloud** card appears above the file list and keeps going if you leave t
 
 A job waiting its turn shows how many are ahead; the worker does one at a time. The first job in a language also downloads its speech model. **Details** opens the activity log, the first place to look if something stalls. **Cancel generation** stops at the next safe point and adds nothing. Once the output is being added to the book, the job can no longer be cancelled, including after a server restart interrupted that step.
 
-On an Apple Silicon Mac with the native worker, a 7-hour audiobook took about three minutes in testing. The CPU-only Docker worker is slower, and long books can take hours there.
+On an Apple Silicon Mac with the native worker, a 7-hour audiobook took about three minutes in testing. The Docker worker is slower on the CPU, and long books can take hours there. On an x86-64 Linux host it can use an AMD or Intel GPU instead; see [GPU in Docker](#gpu-in-docker).
 
 Do not move or replace the EPUB or the audio while a job runs; it fails with **A selected file changed after the job started**.
 
@@ -147,6 +147,7 @@ The operator configures a worker for the BookOrbit instance. An administrator gr
 | Your hardware | Worker | Where the model runs |
 |---------------|--------|----------------------|
 | Linux server, NAS or VPS | [Docker](#with-docker) | CPU. |
+| AMD or Intel GPU in an x86-64 Linux host | [Docker](#gpu-in-docker), with the GPU passed in | The GPU, through WebGPU. Experimental, and not yet measured by the project. |
 | Apple Silicon Mac | [Native](#natively-for-apple-silicon) | MLX on the Mac's Metal GPU. Docker Desktop cannot pass that GPU into a Linux container, which is why the native path exists. |
 | Intel Mac or Windows | [Docker](#with-docker) | CPU. No native Windows worker is documented. |
 | arm64 board, such as a Raspberry Pi | [Docker](#with-docker), arm64 image | CPU. Expect it to be slow. |
@@ -179,7 +180,7 @@ READ_ALOUD_WORKER_IMAGE=ghcr.io/bookorbit/bookorbit-read-aloud-worker:latest
 docker compose up -d --wait
 ```
 
-The image runs on the CPU, and `READ_ALOUD_CTC_DEVICE=auto` resolves to CPU inside it. Leave it there: the image contains neither CUDA nor a GPU driver for WebGPU, and a Linux container cannot reach a Mac's Metal GPU, so `cuda`, `webgpu` or `mlx` stops the Docker worker at startup instead of running on the CPU.
+The image runs on the CPU, and `READ_ALOUD_CTC_DEVICE=auto` resolves to CPU inside it. `cuda` and `mlx` stop the Docker worker at startup instead of running on the CPU: the image has no CUDA, and a Linux container cannot reach a Mac's Metal GPU. `webgpu` works only with a GPU passed in; see [GPU in Docker](#gpu-in-docker).
 
 It mounts your library at `/books` (read-only) and `data/app/read-aloud` for job folders, models and temporary files. Keep that folder on persistent storage: the first job in each language downloads its model (about 190 MB for English) from Storyteller's model registry, which needs outbound HTTPS once.
 
@@ -217,6 +218,29 @@ READ_ALOUD_WORKER_TOKEN_FILE=/run/secrets/read-aloud-worker-token
 ```
 
 The file holds only the token; a trailing newline is fine. Setting both variables, or a file a container cannot read, stops that container at startup.
+
+### GPU in Docker
+
+On an x86-64 Linux host, the Docker worker can run the model on an AMD or Intel GPU through WebGPU. This is experimental, and the project has not measured it yet. Pass the GPU into the worker in a Compose override and set the device:
+
+```yaml
+services:
+  read-aloud-worker:
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "992"
+```
+
+```dotenv
+READ_ALOUD_CTC_DEVICE=webgpu
+```
+
+Replace `992` with the number that `stat -c %g /dev/dri/renderD128` prints on the host. Use the number, not a group name: the names inside the container do not match the host's. With more than one GPU, the render node can be `renderD129` or later. Recreate the worker with `docker compose up -d` afterwards.
+
+If the worker cannot reach a GPU, it refuses to start and its log says what is missing; it never runs WebGPU on the CPU. A GPU runs the model in half precision. If the worker log shows the model falling back to the CPU while it loads, set `READ_ALOUD_CTC_DTYPE=fp32`.
+
+This does not cover NVIDIA GPUs, the arm64 image, or Docker Desktop on a Mac or Windows.
 
 ### Natively, for Apple Silicon
 
@@ -300,10 +324,10 @@ STAlign prepares the audio and EPUB, asks Ghost Story to generate speech probabi
 | Value | Runtime |
 |-------|---------|
 | `auto` | MLX on native Apple Silicon, otherwise CPU. |
-| `cpu` | Everywhere; the only option in the Docker image. |
+| `cpu` | Everywhere. |
 | `mlx` | Native macOS on Apple Silicon. |
 | `cuda` | Native Linux x64 with CUDA 12 and cuDNN 9; never chosen by `auto`. Not tested by the project. |
-| `webgpu` | Experimental; not available on Linux arm64. |
+| `webgpu` | Experimental. A native worker's GPU, or an AMD or Intel GPU [passed into the Docker image](#gpu-in-docker); never chosen by `auto`. Not available on Linux arm64. |
 
 An explicit setting the host cannot run stops the worker at startup instead of quietly falling back to the CPU. With `cuda` or `webgpu`, the worker also opens a tiny bundled model on that device at startup and refuses to start, with the reason in its log, if ONNX Runtime cannot use it.
 
@@ -321,6 +345,6 @@ A run needs about four times the size of the audio, plus seven times the EPUB, p
 
 **The worker can't reach this library's folder.** Check that the folder is mounted into the worker, listed in `READ_ALOUD_LIBRARY_ROOTS`, and mapped with `READ_ALOUD_PATH_MAP` if its path differs from the server's. If it is listed and only mounted late, nothing needs restarting: the worker picks it up within seconds of it becoming readable. Its log says when a listed folder is not readable, and again when it is back.
 
-**The worker will not start.** Check its log. It refuses to start when `READ_ALOUD_CTC_DEVICE` names a device the host cannot run, including `cuda` or `webgpu` when ONNX Runtime cannot open that device; set it back to `auto`. A native worker also refuses an `ffmpeg` or `ffprobe` older than version 7. In Docker, setting both `READ_ALOUD_WORKER_TOKEN` and `READ_ALOUD_WORKER_TOKEN_FILE`, or a token file the container cannot read, stops it too.
+**The worker will not start.** Check its log. It refuses to start when `READ_ALOUD_CTC_DEVICE` names a device the host cannot run, including `cuda` or `webgpu` when ONNX Runtime cannot open that device; set it back to `auto`. For `webgpu` in Docker, check that `/dev/dri` is passed in and its render group added, as in [GPU in Docker](#gpu-in-docker). A native worker also refuses an `ffmpeg` or `ffprobe` older than version 7. In Docker, setting both `READ_ALOUD_WORKER_TOKEN` and `READ_ALOUD_WORKER_TOKEN_FILE`, or a token file the container cannot read, stops it too.
 
 **The worker needs an update.** The server and worker speak a versioned protocol, and this worker's does not match the server's. Run a worker from the same BookOrbit release as the server: pull the image again, or rebuild a native worker from a matching checkout. The worker's version is in its health response and on its first log line.

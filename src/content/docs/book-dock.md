@@ -288,7 +288,7 @@ The dock keeps three layers of metadata for every file.
 | **Fetched** | Returned by your metadata providers. | Once you click **Apply**, or auto-file chooses it. |
 | **Selected** | Your edits, or fetched metadata you applied. | First, ahead of the other two. |
 
-The pencil opens **Edit details**: title, subtitle, authors, description, publisher, year, language, ISBN, series, genres, cover URL and destination. **Search Metadata** looks the book up again with your own search, and a side-by-side view lets you take only the fields you want. An audio file is searched as an audiobook and an ebook as a book, so each is offered covers of the right shape.
+The pencil opens **Edit details**: title, subtitle, authors, description, publisher, year, language, ISBN, series, genres, tags, cover URL and destination. Genres and tags suggest names already in your libraries, and tags the file itself carries are filled in for you. **Search Metadata** looks the book up again with your own search, and a side-by-side view lets you take only the fields you want. An audio file is searched as an audiobook and an ebook as a book, so each is offered covers of the right shape.
 
 Edits are saved in the dock and used when the book is filed. They do not change the file.
 
@@ -306,7 +306,7 @@ Select files with the checkboxes. The bar above the list then offers:
 | **Set Destination** | Gives the selected files one library and folder. Only their target changes. |
 | **Apply Fetched** | Uses fetched metadata on every selected file that has it. Files you edited by hand are skipped. |
 | **Retry Errors** | Looks failed files up again. |
-| **Bulk Edit** | Sets shared fields such as language, publisher, series or genres. List fields can be added to instead of replaced. |
+| **Bulk Edit** | Sets shared fields such as language, publisher, series, genres or tags. List fields can be added to instead of replaced. |
 | **Discard** | Removes the files from the dock and deletes them from disk. In a dock that keeps originals, the files stay on disk. |
 
 The filing dialog checks the selection and shows a **Rename preview** of where each file will go.
