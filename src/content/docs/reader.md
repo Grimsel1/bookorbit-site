@@ -103,15 +103,15 @@ PDF toolbar changes made while reading are saved for that PDF file, so a heavily
 
 <img src="/images/reader/comics-reader-defaults.webp" alt="Reader comics default settings" class="img-lg img-bordered" />
 
-The Comics tab controls CBZ, CBR, and CB7 reading behavior. These settings are most useful when your collection mixes western comics, manga, wide scans, and different archive layouts.
+The Comics tab controls how CBZ, CBR, and CB7 files start out. Each comic can differ from it. [Reading Comics](/comics/reading) shows what to set for western comics, manga, and webtoons, with pictures.
 
 ### View
 
 | Setting | Behavior |
 |---------|----------|
 | **Reading mode: Paginated** | Reads page by page. This is the closest behavior to a normal comic reader. |
-| **Reading mode: Infinite** | Scrolls continuously through pages. Use it when you prefer not to page-turn. |
-| **Reading mode: Long strip** | Presents pages in a vertical strip style for continuous reading. |
+| **Reading mode: Infinite (spaced)** | Scrolls continuously, with a space between the pages. |
+| **Reading mode: Infinite (no gaps)** | Scrolls continuously, with the pages joined into one strip. Use it for webtoons, together with **Fit mode: Width**. |
 | **Page view: Single** | Shows one page at a time. |
 | **Page view: Two-page** | Shows two pages side by side when space allows. |
 | **Fit mode: Page** | Fits the whole page in the viewport. |
@@ -120,8 +120,10 @@ The Comics tab controls CBZ, CBR, and CB7 reading behavior. These settings are m
 | **Fit mode: Actual** | Shows the image at actual size. |
 | **Reading direction** | Use **L to R** for western comics and **R to L** for manga. |
 | **Spread alignment** | Use **Shifted** when two-page spreads are paired incorrectly after the cover. It shifts pairing by one page after the cover. |
-| **Wide-page handling** | **Auto** shows wide scans alone in two-page paginated mode, avoiding awkward pairing with another page. |
+| **Spread gap** | Sets the space between the two pages. |
+| **Wide-page handling** | **Auto** shows wide scans alone in two-page paginated mode, avoiding awkward pairing with another page. **Disable** pairs them like any other page. |
 | **Force two-page on small screens** | Keeps two-page mode even when BookOrbit would normally fall back for small screens. Use it carefully; it can make pages too small on phones. |
+| **Auto-advance to next book** | Turning past the last page opens the next book in the series. Works in **Paginated** mode. |
 
 ### Display
 

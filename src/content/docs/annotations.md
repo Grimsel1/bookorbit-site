@@ -14,6 +14,8 @@ In the eBook reader, select text to open the selection toolbar. From there you c
 
 Web reader highlights use a precise EPUB CFI position. That is why they can reopen directly at the selected passage later. The web reader supports highlight, underline, strikethrough, and squiggly styles from the selection toolbar. The annotation editor can also manage inverted style when an annotation already has it.
 
+A comic has no text to select, so a note there belongs to a whole page. See [Write a note on a page](/comics/reading#write-a-note-on-a-page).
+
 ## Annotations Page
 
 <img src="/images/annotations/annotations-hub.webp" alt="Annotations page showing global highlight search, filters, source badges, export, and annotation rows" class="img-lg img-bordered" />

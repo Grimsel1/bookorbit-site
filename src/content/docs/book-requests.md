@@ -31,7 +31,7 @@ The **Request a book** tab searches metadata providers, not trackers or indexers
 
 <img src="/images/book-requests/request-a-book.webp" alt="Request a book tab with search results grouped by work, each showing its cover, author, year and source count" class="img-bordered" />
 
-Type a title, an author, or both, and pick the medium: **E-book**, **Audiobook**, or **Comic**. The medium matters more than it looks. Chosen before anything is searched, it decides which sources get asked, which release profile applies, and where the book lands when nobody picks a library. One request covers one medium; wanting the audiobook as well means a second request.
+Type a title, an author, or both, and pick the medium: **E-book** or **Audiobook**. Comics are requested as **E-book**. The medium matters more than it looks. Chosen before anything is searched, it decides which sources get asked, which release profile applies, and where the book lands when nobody picks a library. One request covers one medium; wanting the audiobook as well means a second request.
 
 Results are grouped by work rather than listed per provider, so one book that four providers know about is one row saying **4 sources**, not four near-identical rows. Expanding a row shows what each provider returned: title, ISBN, year and language. A row already in your library says so instead of offering a button.
 

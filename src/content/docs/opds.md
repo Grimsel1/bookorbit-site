@@ -91,7 +91,7 @@ BookOrbit includes:
 
 - Books with status `present`.
 - Books in libraries assigned to the parent user, unless the user is a superuser.
-- The book's primary file as the acquisition download.
+- A download link for every file of the book.
 - Cover and thumbnail links when the book has cover art. These serve the portrait Book cover; a book that has only an [Audiobook cover](/book-details#book-and-audiobook-covers) serves that image unchanged.
 - Metadata such as title, authors, description, series, language, publisher, and ISBN when available.
 
@@ -112,13 +112,13 @@ The root catalog links to:
 | **Authors** | Author list based on accessible books. |
 | **Series** | Series list based on accessible books. |
 
-Search is also advertised through the OPDS search description. Search currently matches book titles.
+Search is also advertised through the OPDS search description. It matches titles, authors, series, and ISBNs.
 
 ### Downloads
 
-When a reader downloads a book, BookOrbit checks access again and streams the primary file from disk. The download filename is built from the title and first author when possible.
+When a reader downloads a book, BookOrbit checks access again and streams the file from disk. The download filename is built from the title and first author when possible.
 
-Supported OPDS MIME mappings include `EPUB`, `PDF`, `MOBI`, `AZW3`, `FB2`, `CBZ`, and `CBR`. Unknown formats are served as a generic binary download.
+Supported OPDS MIME mappings include `EPUB`, `PDF`, `MOBI`, `AZW3`, `FB2`, `CBZ`, and `CBR`. Unknown formats are served as a generic binary download. Comics are downloaded whole; apps that fetch single pages cannot do so here.
 
 ## Reader App Notes
 

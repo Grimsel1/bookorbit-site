@@ -69,12 +69,23 @@ export default defineConfig({
             { label: 'Storyteller Read-Aloud', slug: 'storyteller-read-aloud' },
             { label: 'Creating a Read-Aloud', slug: 'creating-a-read-aloud' },
             { label: 'Annotations & Highlights', slug: 'annotations' },
-            {
-              label: 'Reading Together',
-              slug: 'reading-together',
-              badge: { text: 'Not released', variant: 'caution' },
-            },
+            // {
+            //   label: 'Reading Together',
+            //   slug: 'reading-together',
+            //   badge: { text: 'Not released', variant: 'caution' },
+            // },
             { label: 'Display', slug: 'appearance' },
+          ],
+        },
+        {
+          label: 'Comics & Manga',
+          items: [
+            { label: 'Comics in BookOrbit', slug: 'comics/overview' },
+            { label: 'Setting Up a Comic Library', slug: 'comics/library-setup' },
+            { label: 'Volumes, Chapters & Issues', slug: 'comics/numbering' },
+            { label: 'Comic Metadata', slug: 'comics/metadata' },
+            { label: 'Reading Comics', slug: 'comics/reading' },
+            { label: 'Comic Fixes & Limits', slug: 'comics/troubleshooting' },
           ],
         },
         {

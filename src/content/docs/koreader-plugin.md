@@ -145,4 +145,5 @@ Deleting credentials removes the KOReader account and disconnects paired devices
 | Auto sync cannot be enabled | Auto sync needs KOReader to turn Wi-Fi on without asking. In KOReader, open **Network > Action when Wi-Fi is off** and choose **Turn on**, then enable auto sync again. |
 | Catalog browser shows no books | Confirm the device can reach the BookOrbit server and the user can access at least one library. The catalog uses the same KOReader credentials as sync. |
 | Catalog download fails | Check available storage on the KOReader device and confirm the file format is supported. |
+| A comic shows **No supported format** | The book is a CB7, which KOReader does not open. Pack it as CBZ. CBZ and CBR both work. |
 | Plugin update check finds nothing | The check runs against the BookOrbit server the plugin is configured against. Confirm the server is reachable and is running a version that ships the newer plugin. |

@@ -46,7 +46,7 @@ Up to three files transfer in parallel. Each file shows an individual progress b
 | Comics | CBZ, CBR, CB7 |
 | Audiobooks | M4B, MP3, M4A, OPUS, OGG, FLAC |
 
-The maximum file size is **500 MB per file**. The browser validates size and format before the upload begins, so unsupported or oversized files are rejected immediately with an error in the queue.
+The maximum file size is **4,096 MB per file**, unless an administrator set a lower one under **Settings > Maintenance**. The limit is shown in the dialog. The browser validates size and format before the upload begins, so unsupported or oversized files are rejected immediately with an error in the queue.
 
 :::caution
 If the target library imports only some formats (**Only these** under **Import**), uploading a file of another format fails with `This library does not allow .X files`. The restriction is enforced by the library settings, not the dialog itself.
@@ -86,6 +86,7 @@ Where the uploaded file is written depends on the library's organization mode an
 | `{authors:initial}` | First letter of first author surname |
 | `{series}` | Series name |
 | `{seriesIndex}` | Series index, zero-padded to two digits (e.g. `02`, `02.5`) |
+| `{volume}` | The volume a chapter or issue belongs to, zero-padded to two digits. Arrives with the next BookOrbit release |
 | `{year}` | Publication year |
 | `{publisher}` | Publisher name |
 | `{language}` | Language code |
@@ -194,11 +195,13 @@ A file with the same resolved name is already on disk at the destination. Rename
 
 ### "This library does not allow .X files"
 
-The target library has **Allowed formats** configured and the uploaded format is not on the list. Either upload to a library that allows the format, or update the library's allowed formats under **Settings > Libraries > Edit > Scanner**.
+The target library imports only some formats and the uploaded one is not among them. Either upload to a library that allows the format, or open **Edit library**, go to **Scanning**, and tick it under **Import**.
 
-### "File exceeds the 500 MB limit"
+### "File exceeds the 4096 MB limit"
 
-The upload dialog enforces a 500 MB per-file ceiling. For files above this limit, copy them directly to the library folder on the server - there is no size limit for files placed on disk directly.
+The number in this message is the largest file your server accepts. An administrator can change it under **Settings > Maintenance**, up to 4,096 MB. For larger files, copy them directly to the library folder on the server - there is no size limit for files placed on disk directly.
+
+If the message is **Rejected as too large before it reached BookOrbit**, the limit is in your reverse proxy.
 
 ### Files copied to a folder are not appearing
 

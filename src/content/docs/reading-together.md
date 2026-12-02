@@ -1,5 +1,6 @@
 ---
 title: "Reading Together"
+draft: true
 description: "Not yet released: read books with other people on your server through clubs, buddy reads, passing a book on, shared notes, reactions, and who is reading what, all fenced so nothing ahead of you is ever shown."
 ---
 
@@ -149,7 +150,7 @@ You can share in two places:
 - **In the EPUB reader**: when you highlight a passage, choose who can see it from the selection toolbar.
 - **On the book page**: the **Highlights** tab has a **Shared notes** strip. **Share highlights** opens a list of your highlights for that book, where you can share several at once or stop sharing them. This works for EPUB and PDF highlights.
 
-Comics and audiobooks cannot hold notes, so they have no shared notes.
+Comics and audiobooks have no shared notes.
 
 ### Reading others' notes
 

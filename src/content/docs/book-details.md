@@ -66,7 +66,7 @@ Editing requires the **`library_edit_metadata`** permission.
 |--------|----------|
 | **Load from file** | Reads embedded metadata from the primary book file and places found fields into the form. |
 | **Write to File & Rename** | Writes the saved metadata into the book file on disk, then renames the file to match the library naming pattern. |
-| **Search online** | Opens the manual provider search drawer so you can pick and compare candidate records. |
+| **Search** | Opens the manual provider search drawer so you can pick and compare candidate records. |
 | **Auto-fill** | Runs the configured metadata provider pipeline from **Settings > Metadata** and applies allowed fields to the form. |
 | **Lock all** | Locks every metadata field, including both covers, so automated and manual provider updates cannot overwrite them. |
 | **Unlock all** | Clears all field locks. |

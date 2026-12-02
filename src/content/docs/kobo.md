@@ -114,6 +114,8 @@ A book is eligible only when all of these are true:
 
 If a book has an EPUB file but a different primary file, Kobo sync will skip it. Set the EPUB as the primary file before expecting it on the device.
 
+Comics in CBZ, CBR, or CB7 and audiobooks are skipped too, without a message, even in a synced collection. To read CBZ and CBR comics on a Kobo, use [KOReader](/koreader-plugin).
+
 :::caution
 Use the copy delivered by the BookOrbit Kobo account, not a sideloaded copy of the same title. BookOrbit ties Kobo sync state to the entitlement and file it served, and precise progress restore or outbound highlight placement depends on the BookOrbit-delivered KEPUB.
 :::
@@ -209,7 +211,7 @@ Use **Failures** to show only unsuccessful operations. An entry includes the dev
 | Kobo still syncs with Kobo instead of BookOrbit | Connect it over USB and confirm that `.kobo/Kobo/Kobo eReader.conf`, in `[OneStoreServices]`, has exactly one `api_endpoint` line containing the BookOrbit sync URL. Save and safely eject the device before syncing again. |
 | The Kobo cannot reach BookOrbit | Confirm the full sync URL includes `/api/v1/kobo/{deviceToken}` and is reachable from the Kobo's Wi-Fi network. `localhost` and `127.0.0.1` point to the Kobo itself, not the BookOrbit server. |
 | The sync URL was lost | Revoke the device and add it again. BookOrbit intentionally shows the token once. |
-| No books appear | Confirm the user has `kobo_sync`, the books are in a **Sync to Kobo** collection, the books are `present`, content filters allow them, and the primary file is EPUB. |
+| No books appear | Confirm the user has `kobo_sync`, the books are in a **Sync to Kobo** collection, the books are `present`, content filters allow them, and the primary file is EPUB. CBZ, CBR, and CB7 comics never sync. |
 | A shelf is missing or incomplete | Confirm that collection has **Sync to Kobo** enabled and contains eligible EPUB-primary books. |
 | Deleted books keep returning | Remove the book from synced collections in BookOrbit, or disable **Sync to Kobo** for that collection. Deleting the local Kobo copy does not delete the BookOrbit book. |
 | Kobo progress stores status but does not move reader position | Enable **Two-way progress sync** and make sure the book is delivered as KEPUB. |
