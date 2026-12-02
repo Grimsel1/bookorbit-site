@@ -286,7 +286,7 @@ A book with only one kind of file has one cover, and any recognized cover image 
 
 ### Metadata sidecar files
 
-Files with extension `.opf` or `.nfo` in the same folder are read as metadata sidecars. Whether they take precedence over embedded metadata depends on the library's **Book details come from** order in its **Metadata** section.
+Files with extension `.opf` in the same folder are read as metadata sidecars. `.nfo` files stay with the book, but nothing is read from them. Whether `.opf` files take precedence over embedded metadata depends on the library's **Book details come from** order in its **Metadata** section.
 
 ---
 

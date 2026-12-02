@@ -265,6 +265,8 @@ Each tier can require formats, a file layout, a seeder floor, a size ceiling, la
 
 What to keep when one release carries the same book in more than one format, an EPUB and a PDF together for instance. **All available** keeps everything; **Preferred only** keeps the format highest in the destination library's format priority. Neither applies to a multipart audiobook, whose parts are one book rather than competing editions.
 
+With **Preferred only**, the other formats of a requested book are deleted from the Library Dock once it is filed. Nothing is deleted when a release holds two files in the same format, since the second may be another volume. Files dropped into the dock by hand are never deleted: the formats that are not kept stay on disk, and the dock skips them from then on.
+
 ## Downloading without asking
 
 **Download books directly** (`book_request_self_fulfill`) gives a trusted user the whole pipeline with no approver in it: they search, pick the release themselves, and it downloads.
