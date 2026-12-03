@@ -94,6 +94,7 @@ export default defineConfig({
             { label: 'What is AI in BookOrbit?', slug: 'ai/overview' },
             { label: 'Setting Up AI', slug: 'ai/connect-a-provider' },
             { label: 'Story Guides', slug: 'ai/story-guides' },
+            { label: 'Sharing Story Guides', slug: 'ai/share-story-guides' },
             { label: 'Constellations & Reading Help', slug: 'ai/ios' },
             { label: 'Photo Scans', slug: 'ai/photo-scans' },
           ],
