@@ -4,7 +4,7 @@ description: "Connect compatible reader apps to BookOrbit through a private OPDS
 ---
 
 
-**Settings > OPDS** exposes your BookOrbit library as a private OPDS catalog for reader apps such as KOReader, Thorium Reader, Moon+ Reader, and similar OPDS-compatible clients.
+**Settings > OPDS** exposes your BookOrbit library as a private OPDS catalog for reader apps such as KOReader, Thorium Reader, Moon+ Reader, [OPDS Reader](https://play.google.com/store/apps/details?id=ru.grimsel.opdsreader.play) (Android), and similar OPDS-compatible clients.
 
 KOReader can use OPDS for browsing and downloads, but BookOrbit's dedicated [KOReader Sync](/koreader) page handles progress sync and device pairing.
 
@@ -131,8 +131,6 @@ Most OPDS clients ask for three values:
 | **Password** | The OPDS account password created on this page. |
 
 If a reader app has separate choices for OPDS version or authentication type, use OPDS/Atom catalog and Basic authentication.
-
-[OPDS Reader](https://play.google.com/store/apps/details?id=ru.grimsel.opdsreader.play) is a free Android reading app with OPDS catalog support. BookOrbit compatibility testing is pending.
 
 ## Troubleshooting
 
