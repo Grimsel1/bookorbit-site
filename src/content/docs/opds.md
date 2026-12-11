@@ -132,6 +132,8 @@ Most OPDS clients ask for three values:
 
 If a reader app has separate choices for OPDS version or authentication type, use OPDS/Atom catalog and Basic authentication.
 
+[OPDS Reader](https://play.google.com/store/apps/details?id=ru.grimsel.opdsreader.play) is a free Android reading app with OPDS catalog support. BookOrbit compatibility testing is pending.
+
 ## Troubleshooting
 
 | Symptom | Check |
